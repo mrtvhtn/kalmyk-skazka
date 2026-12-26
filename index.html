@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Сказка Степи • 16 уроков калмыцкого языка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fef6e4,#f3e5c8);color:#2d2013;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 48px}.card{background:#fffdf8;border:2px solid #d4a359;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(139,90,43,.12)}
+h1,h2{color:#8c4a19;text-align:center;font-weight:normal;margin:4px 0}.sub{text-align:center;font-size:12px;color:#9c6635;letter-spacing:1px;text-transform:uppercase}
+.steppe{position:relative;height:64px;background:linear-gradient(180deg,#e0f2fe 0%,#fef3c7 65%,#d97706 100%);border-radius:16px;border:1.5px solid #d4a359;margin-bottom:12px;overflow:hidden;cursor:pointer}
+.saiga{position:absolute;bottom:6px;font-size:34px;animation:runSaiga 9s linear infinite,hopSaiga .55s ease-in-out infinite alternate;user-select:none}
+.bubble{position:absolute;top:6px;left:12px;background:rgba(255,255,255,.92);border:1px solid #d4a359;padding:3px 10px;border-radius:12px;font-size:12px;color:#7a3e12}
+@keyframes runSaiga{0%{left:-45px}100%{left:105%}}
+@keyframes hopSaiga{0%{transform:translateY(0) scaleX(-1)}100%{transform:translateY(-8px) scaleX(-1)}}
+.btn{background:linear-gradient(135deg,#e09f3e,#b86b25);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer;font-family:Georgia,serif}
+.pill{background:#fff5e4;border:1.5px solid #d4a359;color:#7a3e12;padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer;font-family:Georgia,serif}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}@media(max-width:520px){.wgrid{grid-template-columns:1fr}}
+.wbox{background:#fff8eb;border:1.5px solid #e09f3e;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.scroll{background:linear-gradient(180deg,#f7e7c4,#ecd29e);border:3px double #8c4a19;border-radius:16px;padding:20px;text-align:center;margin-top:14px;box-shadow:inset 0 0 25px rgba(139,90,43,.2)}
+.msg-u{text-align:right;margin:6px 0}.msg-u span{display:inline-block;background:#3182ce;color:#fff;padding:8px 13px;border-radius:14px;font-size:14px}
+.msg-b{text-align:left;margin:6px 0;background:#fff8eb;border:1.5px solid #e09f3e;padding:10px 13px;border-radius:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="skazka_data.js"></script>
+<script>
+var E_URL='https://kalmyk-eej.'+'mrtvhtn.workers.dev',CHILD='',IDX=0,STEP=0,CHAT=[],CHEST_OPEN=false;
+var SAIGA_LINES=['Менд! Я сайгачонок Бөкн! Нажми на меня — побежим в сказку!','Сән өдр! Добрый день в вольной калмыцкой степи!','Тюльпаны расцвели — бамб цецг! Учи слова и открывай Сундук!','Йир сән! Какой ты смелый и внимательный путник!'];
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
+function kalPhon(t){return String(t||'').replace(/[*#_`~]/g,'').replace(/Мендвт/gi,'Мэндвт').replace(/Сән/gi,'Сянь').replace(/Мини нерн/gi,'Мини нэрн').replace(/Ханҗанав/gi,'Ханджанав').replace(/Байрлҗанав/gi,'Байрлджанав').replace(/ә/g,'я').replace(/Ә/g,'Я').replace(/ө/g,'ё').replace(/Ө/g,'Ё').replace(/ү/g,'ю').replace(/Ү/g,'Ю').replace(/җ/g,'дж').replace(/Җ/g,'Дж').replace(/ң/g,'нг').replace(/Ң/g,'Нг').replace(/һ/g,'г').replace(/Һ/g,'Г');}
+function speak(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(kalPhon(t));u.lang='ru-RU';u.rate=0.92;window.speechSynthesis.speak(u);}
+function saigaTalk(){var line=SAIGA_LINES[Math.floor(Math.random()*SAIGA_LINES.length)];var b=document.getElementById('sbub');if(b)b.textContent='🦌 '+line;speak(line);}
+function startHero(){var L=LESSONS[IDX];CHAT=[{role:'bot',head:L.hero,text:CHILD+', '+L.ask}];STEP=1;render();speak(L.ask);}
+function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('mst');if(!SR){if(st)st.textContent='Откройте в Chrome или Safari для микрофона';return;}var r=new SR();r.lang='ru-RU';if(st)st.textContent='🎙 Слушаю тебя, '+CHILD+'...';r.onresult=function(e){if(st)st.textContent='';send(e.results[0][0].transcript);};r.onerror=function(){if(st)st.textContent='Разреши доступ к микрофону в браузере';};r.start();}
+function send(preset){var inp=document.getElementById('inp'),q=(preset||(inp?inp.value:'')).trim(),L=LESSONS[IDX];if(!q)return;if(inp)inp.value='';CHAT.push({role:'user',text:q});CHAT.push({role:'bot',head:L.hero,text:'Слушаю тебя внимательно, '+CHILD+'...'});render();var pr='Ты — сказочный персонаж калмыцкой культуры: '+L.hero+' ('+L.role+'). Ты беседуешь с ребёнком по имени '+CHILD+' на уроке №'+L.n+' из 16 («'+L.title+'»). Ответь тепло, сказочно и по-доброму (2 предложения), похвали '+CHILD+' по имени и вставь 1 калмыцкую фразу из урока ('+L.words.map(function(w){return w[0]+' — '+w[1];}).join(', ')+') без звёздочек.';fetch(E_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pr,childName:CHILD,lesson:L.n})}).then(function(r){return r.json();}).then(function(d){CHAT.pop();var ans=(d.reply||'Йир сән, '+CHILD+'! Как красиво у тебя получается!').replace(/\*\*/g,'');CHAT.push({role:'bot',head:L.hero,text:ans});render();speak(ans);}).catch(function(){CHAT.pop();var fb='Йир сән, '+CHILD+'! (Очень хорошо!). Ты замечательно справляешься на остановке «'+L.title+'»!';CHAT.push({role:'bot',head:L.hero,text:fb});render();speak(fb);});}
