@@ -2,74 +2,41 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Сказка Степи • 16 уроков калмыцкого языка</title>
+<title>Сказка Степи • Волшебный мультфильм-курс</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#2d2013;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden;transition:background 1s ease}
-body.day{background:linear-gradient(180deg,#bae6fd 0%,#fef3c7 55%,#eab308 100%)}
-body.sunset{background:linear-gradient(180deg,#fda4af 0%,#fed7aa 55%,#d97706 100%)}
-body.night{background:radial-gradient(circle at top,#1e293b,#0f172a 80%);color:#f8fafc}
+body{margin:0;background:linear-gradient(180deg,#e0f2fe 0%,#fef3c7 50%,#fde68a 100%);color:#3b1d08;font-family:'Trebuchet MS',Georgia,sans-serif;min-height:100vh;overflow-x:hidden}
 .wrap{max-width:680px;margin:0 auto;padding:12px 14px 48px}
-.stage{position:relative;height:135px;border-radius:20px;border:2px solid #d4a359;margin-bottom:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(217,119,6,.35));box-shadow:0 8px 24px rgba(0,0,0,.15)}
-.sun{position:absolute;top:12px;right:22px;font-size:32px;animation:pulse 4s ease-in-out infinite}
-.yurt{position:absolute;bottom:8px;left:18px;font-size:44px}
-.hero-stage{position:absolute;bottom:8px;right:24px;font-size:52px;animation:floatHero 2.2s ease-in-out infinite alternate;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-.saiga{position:absolute;bottom:6px;font-size:30px;animation:runSaiga 11s linear infinite,hopSaiga .5s ease-in-out infinite alternate;cursor:pointer}
-.speech-cloud{position:absolute;top:10px;left:12px;max-width:68%;background:rgba(255,253,245,.95);border:1.5px solid #d4a359;padding:6px 11px;border-radius:14px;font-size:12.5px;color:#7a3e12;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-@keyframes runSaiga{0%{left:-40px}100%{left:105%}}
-@keyframes hopSaiga{0%{transform:translateY(0) scaleX(-1)}100%{transform:translateY(-8px) scaleX(-1)}}
-@keyframes floatHero{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-7px) scale(1.06)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.card{background:rgba(255,253,248,.96);color:#2d2013;border:2px solid #d4a359;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(139,90,43,.18)}
-h1,h2{color:#8c4a19;text-align:center;font-weight:normal;margin:4px 0}.sub{text-align:center;font-size:11.5px;color:#9c6635;letter-spacing:1.2px;text-transform:uppercase}
-.trail{display:flex;gap:4px;overflow-x:auto;padding:6px 2px;margin-bottom:10px}
-.dot{min-width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a359;background:#fff8eb;color:#8c4a19;font-size:12px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.dot.act{background:#d97706;color:#fff;transform:scale(1.12)}
-.btn{background:linear-gradient(135deg,#e09f3e,#b86b25);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer;font-family:Georgia,serif}
-.pill{background:#fff5e4;border:1.5px solid #d4a359;color:#7a3e12;padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer;font-family:Georgia,serif}
-.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}@media(max-width:520px){.wgrid{grid-template-columns:1fr}}
-.wbox{background:#fff8eb;border:1.5px solid #e09f3e;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.scroll{background:linear-gradient(180deg,#f7e7c4,#ecd29e);border:3px double #8c4a19;border-radius:16px;padding:20px;text-align:center;margin-top:14px}
-.msg-u{text-align:right;margin:6px 0}.msg-u span{display:inline-block;background:#3182ce;color:#fff;padding:8px 13px;border-radius:14px;font-size:14px}
-.msg-b{text-align:left;margin:6px 0;background:#fff8eb;border:1.5px solid #e09f3e;padding:10px 13px;border-radius:14px;font-size:14px}
+.scene-box{position:relative;border-radius:24px;border:3px solid #f59e0b;box-shadow:0 12px 30px rgba(180,83,9,.25);margin-bottom:14px;overflow:hidden;background:#38bdf8}
+.hero-pop{position:absolute;bottom:14px;right:24px;font-size:58px;cursor:pointer;animation:heroBounce 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));user-select:none}
+.saiga-run{position:absolute;bottom:10px;font-size:38px;cursor:pointer;animation:saigaMove 10s linear infinite,saigaJump .48s ease-in-out infinite alternate;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));user-select:none}
+.cloud-msg{position:absolute;top:10px;left:12px;max-width:66%;background:rgba(255,255,255,.95);border:2px solid #f59e0b;padding:7px 12px;border-radius:18px;font-size:13px;color:#78350f;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+@keyframes saigaMove{0%{left:-45px}100%{left:105%}}
+@keyframes saigaJump{0%{transform:translateY(0) scaleX(-1)}100%{transform:translateY(-11px) scaleX(-1)}}
+@keyframes heroBounce{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-9px) scale(1.08)}}
+.card{background:#fffdf9;border:3px solid #f59e0b;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(217,119,6,.16)}
+h1,h2{color:#b45309;text-align:center;margin:4px 0;text-shadow:0 1px 0 #fde68a}
+.sub{text-align:center;font-size:12px;color:#d97706;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.trail{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin-bottom:10px}
+.dot{min-width:32px;height:32px;border-radius:50%;border:2px solid #f59e0b;background:#fef3c7;color:#b45309;font-size:13px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #d97706}
+.dot.act{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#fff;transform:scale(1.12)}
+.btn{background:linear-gradient(180deg,#fbbf24,#ea580c);color:#fff;border:none;padding:11px 20px;border-radius:24px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #9a3412;transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9a3412}
+.pill{background:#fef3c7;border:2px solid #f59e0b;color:#92400e;padding:6px 13px;border-radius:18px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 2px 0 #d97706}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}@media(max-width:520px){.wgrid{grid-template-columns:1fr}}
+.wbox{background:linear-gradient(180deg,#fffbeb,#fef3c7);border:2px solid #fbbf24;border-radius:18px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 4px 0 #f59e0b}
+.scroll{background:linear-gradient(180deg,#fef3c7,#fde68a);border:4px double #b45309;border-radius:22px;padding:22px;text-align:center;margin-top:16px;box-shadow:0 8px 20px rgba(180,83,9,.25)}
+.msg-u{text-align:right;margin:6px 0}.msg-u span{display:inline-block;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:9px 14px;border-radius:18px;font-size:14px;font-weight:bold}
+.msg-b{text-align:left;margin:6px 0;background:#fffbeb;border:2px solid #fbbf24;padding:10px 14px;border-radius:18px;font-size:14px}
 </style>
 </head>
-<body class="day">
+<body>
 <div class="wrap" id="app"></div>
 <script src="skazka_data.js"></script>
+<script src="disney_art.js"></script>
 <script>
-var E_URL='https://kalmyk-eej.'+'mrtvhtn.workers.dev',CHILD='',IDX=0,STEP=0,CHAT=[],CHEST_OPEN=false,WIND=false,ACTX=null,GAIN=null;
+var E_URL='https://kalmyk-eej.'+'mrtvhtn.workers.dev',CHILD='',IDX=0,STEP=0,CHAT=[],CHEST_OPEN=false,MUSIC=false,ACTX=null,TIMER=null;
 function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
 function kalPhon(t){return String(t||'').replace(/[*#_`~]/g,'').replace(/Мендвт/gi,'Мэндвт').replace(/Сән/gi,'Сянь').replace(/Мини нерн/gi,'Мини нэрн').replace(/Ханҗанав/gi,'Ханджанав').replace(/Байрлҗанав/gi,'Байрлджанав').replace(/ә/g,'я').replace(/Ә/g,'Я').replace(/ө/g,'ё').replace(/Ө/g,'Ё').replace(/ү/g,'ю').replace(/Ү/g,'Ю').replace(/җ/g,'дж').replace(/Җ/g,'Дж').replace(/ң/g,'нг').replace(/Ң/g,'Нг').replace(/һ/g,'г').replace(/Һ/g,'Г');}
-function speak(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(kalPhon(t));u.lang='ru-RU';u.rate=0.92;window.speechSynthesis.speak(u);}
-function toggleWind(){if(!WIND){if(!ACTX){ACTX=new(window.AudioContext||window.webkitAudioContext)();var b=ACTX.createBuffer(1,ACTX.sampleRate*4,ACTX.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;d[i]=(l+0.02*w)/1.02;l=d[i];d[i]*=1.4;}var s=ACTX.createBufferSource();s.buffer=b;s.loop=true;var f=ACTX.createBiquadFilter();f.type='lowpass';f.frequency.value=320;GAIN=ACTX.createGain();GAIN.gain.value=0.035;s.connect(f);f.connect(GAIN);GAIN.connect(ACTX.destination);s.start();}if(ACTX.state==='suspended')ACTX.resume();WIND=true;GAIN.gain.value=0.035;}else{WIND=false;if(GAIN)GAIN.gain.value=0.0001;}render();}
-function startHero(){var L=LESSONS[IDX];CHAT=[{role:'bot',head:L.hero,text:CHILD+', '+L.ask}];STEP=1;render();speak(L.ask);}
-function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('mst');if(!SR){if(st)st.textContent='Откройте в Chrome или Safari для микрофона';return;}var r=new SR();r.lang='ru-RU';if(st)st.textContent='🎙 Слушаю тебя, '+CHILD+'...';r.onresult=function(e){if(st)st.textContent='';send(e.results[0][0].transcript);};r.onerror=function(){if(st)st.textContent='Разреши доступ к микрофону';};r.start();}
-function send(preset){var inp=document.getElementById('inp'),q=(preset||(inp?inp.value:'')).trim(),L=LESSONS[IDX];if(!q)return;if(inp)inp.value='';CHAT.push({role:'user',text:q});CHAT.push({role:'bot',head:L.hero,text:'Слушаю тебя, '+CHILD+'...'});render();var pr='Ты — сказочный персонаж калмыцкой культуры: '+L.hero+' ('+L.role+'). Ты беседуешь с ребёнком по имени '+CHILD+' в живой сказке на остановке №'+L.n+' из 16 («'+L.title+'»). Ответь образно, тепло и сказочно (2 предложения), похвали '+CHILD+' по имени и вставь 1 калмыцкую фразу из урока ('+L.words.map(function(w){return w[0]+' — '+w[1];}).join(', ')+') без звёздочек.';fetch(E_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pr,childName:CHILD,lesson:L.n})}).then(function(r){return r.json();}).then(function(d){CHAT.pop();var ans=(d.reply||'Йир сән, '+CHILD+'!').replace(/\*\*/g,'');CHAT.push({role:'bot',head:L.hero,text:ans});render();speak(ans);}).catch(function(){CHAT.pop();var fb='Йир сән, '+CHILD+'! Ты отлично справился на остановке «'+L.title+'»!';CHAT.push({role:'bot',head:L.hero,text:fb});render();speak(fb);});}
-function render(){var app=document.getElementById('app');app.textContent='';
-var L=LESSONS[IDX];document.body.className=IDX<6?'day':(IDX<12?'sunset':'night');
-var topb=el('div','','','display:flex;justify-content:space-between;align-items:center;margin-bottom:8px');var wb=el('button','pill',WIND?'🌬 Ветер степи: ВКЛ':'🌬 Звук степи');wb.onclick=toggleWind;topb.appendChild(wb);if(CHILD)topb.appendChild(el('span','','🧭 Путник: '+CHILD,'font-size:13px;font-weight:bold;color:'+(IDX>=12?'#fde68a':'#7a3e12')));app.appendChild(topb);
-var stg=el('div','stage');var heroIcon=L.hero.split(' ')[0];
-var cloud=el('div','speech-cloud',CHILD?(L.hero+': «'+L.ask+'»'):'🦌 Менд! Нажми на героя или сайгачонка — они заговорят!');cloud.id='scloud';stg.appendChild(cloud);
-stg.appendChild(el('div','sun',IDX<6?'☀️':(IDX<12?'🌅':'🌙')));
-stg.appendChild(el('div','yurt',IDX===15?'🧳':'⛺'));
-var hr=el('div','hero-stage',heroIcon);hr.onclick=function(){var txt=CHILD?L.ask:'Мендвт! Впиши своё имя, и мы начнём сказку!';cloud.textContent=L.hero+': «'+txt+'»';speak(txt);};stg.appendChild(hr);
-var sg=el('div','saiga','🦌');sg.onclick=function(){var t='Менд! Я сайгачонок Бөкн, бегу рядом с тобой по степи!';cloud.textContent='🦌 '+t;speak(t);};stg.appendChild(sg);
-app.appendChild(stg);
-if(!CHILD){var c=el('div','card');c.appendChild(el('div','sub','Интерактивная сказка-путешествие'));c.appendChild(el('h1','','🪷 Тайна Степи и Древнего Свитка'));c.appendChild(el('p','','Однажды ветер принесёт тебя в волшебную страну Бумба. На 16 остановках тебя ждут сказочные хранители степи, а в финале — резной сундук Авдр с твоим именным Свитком. Назови своё имя, путник:','text-align:center;line-height:1.55'));var fm=el('form','','','display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap');fm.onsubmit=function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(v){CHILD=v;render();speak('Мендвт, '+CHILD+'! Врата сказочной Калмыкии открыты для тебя!');}};var ip=el('input');ip.id='nm';ip.placeholder='Впиши своё имя...';ip.style.cssText='padding:10px 14px;border-radius:14px;border:1.5px solid #d4a359;font-size:15px;font-family:Georgia,serif';var bt=el('button','btn','Начать сказку ➤');bt.type='submit';fm.appendChild(ip);fm.appendChild(bt);c.appendChild(fm);app.appendChild(c);return;}
-var tr=el('div','trail');LESSONS.forEach(function(item,i){var d=el('div','dot'+(i===IDX?' act':''),String(item.n));d.onclick=function(){IDX=i;STEP=0;CHEST_OPEN=false;render();};tr.appendChild(d);});app.appendChild(tr);
-var card=el('div','card');card.appendChild(el('div','sub','Глава '+L.n+' из 16 • '+L.role));card.appendChild(el('h2','',L.title));
-var stp=el('p','',L.story,'line-height:1.6;text-align:center;color:#4a3520;font-size:15px');card.appendChild(stp);
-var rbtn=el('div','','','text-align:center;margin-bottom:8px');var sb0=el('button','pill','🔊 Слушать сказку');sb0.onclick=function(){speak(L.story);};rbtn.appendChild(sb0);card.appendChild(rbtn);
-if(STEP===0){var wg=el('div','wgrid');L.words.forEach(function(w){var b=el('div','wbox');var lf=el('div');lf.appendChild(el('div','',w[0],'color:#8c4a19;font-size:16px;font-weight:bold'));lf.appendChild(el('div','',w[1],'font-size:13px;color:#5c4328'));b.appendChild(lf);b.appendChild(el('span','','🔊'));b.onclick=function(){speak(w[0]+' — '+w[1]);};wg.appendChild(b);});card.appendChild(wg);var cta=el('div','','','text-align:center;margin-top:14px');var hb=el('button','btn','✨ Поговорить с героем: '+L.hero);hb.onclick=startHero;cta.appendChild(hb);card.appendChild(cta);}
-else{var hbox=el('div','','','background:#fff8eb;border:1.5px solid #d4a359;border-radius:16px;padding:12px;margin-top:8px');var mb=el('div','','','max-height:220px;overflow-y:auto');CHAT.forEach(function(m){if(m.role==='user'){var u=el('div','msg-u');u.appendChild(el('span','',m.text));mb.appendChild(u);}else{var b=el('div','msg-b',m.head+': '+m.text);mb.appendChild(b);}});hbox.appendChild(mb);var st=el('div','','','font-size:12px;color:#2f855a;margin:4px 0');st.id='mst';hbox.appendChild(st);var chips=el('div','','','margin:6px 0');L.words.forEach(function(w){var b=el('button','pill',w[0],'margin:2px;font-size:12px');b.onclick=function(){send(w[0]);};chips.appendChild(b);});hbox.appendChild(chips);var fm=el('form','','','display:flex;gap:6px;margin-top:6px');fm.onsubmit=function(e){e.preventDefault();send();};var mc=el('button','pill','🎙');mc.type='button';mc.onclick=mic;var ip=el('input');ip.id='inp';ip.placeholder='Ответь герою голосом или напиши...';ip.style.cssText='flex:1;padding:9px;border-radius:12px;border:1.5px solid #d4a359;font-size:14px';var sb=el('button','btn','➤','padding:8px 14px');sb.type='submit';fm.appendChild(mc);fm.appendChild(ip);fm.appendChild(sb);hbox.appendChild(fm);card.appendChild(hbox);
-var nav=el('div','','','display:flex;justify-content:space-between;align-items:center;margin-top:14px');var back=el('button','pill','← К словам главы');back.onclick=function(){STEP=0;render();};nav.appendChild(back);
-if(IDX<LESSONS.length-1){var nxt=el('button','btn','Дальше: Глава '+(IDX+2)+' →');nxt.onclick=function(){IDX++;STEP=0;render();};nav.appendChild(nxt);}
-else{var chb=el('button','btn','🧳 Открыть Сундук со Свитком!');chb.onclick=function(){CHEST_OPEN=true;render();speak('Өлзәтә болтха, '+CHILD+'! Сундук открыт — перед тобой твой древний Свиток!');};nav.appendChild(chb);}
-card.appendChild(nav);}
-if(CHEST_OPEN){var sc=el('div','scroll');sc.appendChild(el('div','','ДРЕВНИЙ СВИТОК СТРАНЫ БУМБА • ТОДО БИЧИГ','font-size:12px;letter-spacing:1.5px;color:#8c4a19'));sc.appendChild(el('h2','','📜 Свиток Путника: '+CHILD,'margin:8px 0'));sc.appendChild(el('p','','Сим удостоверяется, что юный путешественник '+CHILD+' прошёл все 16 волшебных остановок Калмыкии, подружился со всеми хранителями степи и овладел живым калмыцким словом!','font-size:14.5px;line-height:1.6'));sc.appendChild(el('div','','«Өлзәтә болтха! Хаалһтн цаһан болтха!» — Пусть будет счастье! Пусть светлой будет твоя дорога!','font-size:16px;color:#8c4a19;font-weight:bold;margin:10px 0'));sc.appendChild(el('div','','Печать Цаһан Аава и Бабушки Ээҗ • Atelier de Marta','font-size:12px;color:#7a3e12;margin-top:8px'));card.appendChild(sc);}
-app.appendChild(card);}
-render();
-</script>
-</body>
-</html>
+function speak(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(kalPhon(t));u.lang='ru-RU';u.rate=0.95;u.pitch=1.08;window.speechSynthesis.speak(u);}
+function toggleMusic(){if(!MUSIC){if(!ACTX)ACTX=new(window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();MUSIC=true;var notes=[523.25,587.33,659.25,783.99,880,1046.5];TIMER=setInterval(function(){if(!MUSIC||!ACTX)return;var o=ACTX.createOscillator(),g=ACTX.createGain();o.type='triangle';o.frequency.value=notes[Math.floor(Math.random()*notes.length)];g.gain.setValueAtTime(0.0001,ACTX.currentTime);g.gain.exponentialRampToValueAtTime(0.03,ACTX.currentTime+0.08);g.gain.exponentialRampToValueAtTime(0.0001,ACTX.currentTime+1.4);o.connect(g);g.connect(ACTX.destination);o.start();o.stop(ACTX.currentTime+1.5);},650);}else{MUSIC=false;clearInterval(TIMER);}render();}
